@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sevgililer Günü 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 420px;
+        z-index: 2;
+    }
+
+    button {
+        background: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        font-size: 18px;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #e63950;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 18px;
+        display: none;
+        line-height: 1.6;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255, 0, 76, 0.6);
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh) scale(0.8);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh) scale(1.4);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <button onclick="showMessage()">Sevgililer gününe girmek için tıkla 💝</button>
+
+    <div class="message" id="message">
+        Güzel sevgilim 🤍<br>
+        Senle olduğum için çok mutluyum.  
+        Beraber geçiremiyoruz ama bu son sene olacak inşallah.  
+        Bundan sonra her özel günde beraber olacağız.  
+        <br><br>
+        <strong>Sevgililer günün KUTLU OLSUN GÜZELİMMMMM 💖</strong>
+    </div>
+</div>
+
+<audio id="music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("music").play();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
